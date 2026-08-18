@@ -317,7 +317,7 @@ func writeError(w http.ResponseWriter, err error) {
 	case errors.Is(err, domain.ErrExpired):
 		status, code = http.StatusUnprocessableEntity, "expired"
 	}
-	writeUncorrelatedAPIError(w, status, code, err.Error())
+	writeJSON(w, status, map[string]string{"code": code, "message": err.Error(), "request_id": requestIDFromWriter(w)})
 }
 
 func requestIDFromWriter(w http.ResponseWriter) string { return w.Header().Get("X-Request-ID") }

@@ -22,10 +22,6 @@ func writeData(w http.ResponseWriter, status int, data any) {
 	_ = json.NewEncoder(w).Encode(envelope{Data: data})
 }
 
-func writeUncorrelatedAPIError(w http.ResponseWriter, status int, code, message string) {
-	writeAPIError(w, status, code, message, "")
-}
-
 func writeAPIError(w http.ResponseWriter, status int, code, message, requestID string) {
 	setCommonHeaders(w)
 	w.Header().Set("Content-Type", "application/json")
